@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Minutes ⇄ Hours Converter</title>
+</head>
+<body>
+    <h2>Minutes to Hours</h2>
+    <input id="minutes" type="number" placeholder="Enter minutes" />
+    <button onclick="minToHours()">Convert</button>
+    <div id="minResult"></div>
+
+    <h2>Hours to Minutes</h2>
+    <input id="hours" type="number" step="0.01" placeholder="Enter hours" />
+    <button onclick="hoursToMin()">Convert</button>
+    <div id="hourResult"></div>
+
+    <script>
+        function minToHours() {
+            const m = parseInt(document.getElementById('minutes').value, 10);
+            if (isNaN(m)) {
+                document.getElementById('minResult').textContent = 'Please enter a valid number.';
+                return;
+            }
+            const h = Math.floor(m / 60);
+            const rem = m % 60;
+            document.getElementById('minResult').textContent = h + ' hour(s) and ' + rem + ' minute(s)';
+        }
+
+        function hoursToMin() {
+            const h = parseFloat(document.getElementById('hours').value);
+            if (isNaN(h)) {
+                document.getElementById('hourResult').textContent = 'Please enter a valid number.';
+                return;
+            }
+            const minutes = Math.round(h * 60 * 100) / 100; // keep up to 2 decimal places
+            document.getElementById('hourResult').textContent = minutes + ' minute(s)';
+        }
+    </script>
+</body>
+</html>

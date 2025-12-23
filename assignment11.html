@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BrightLeaf Consulting</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
+        .container { max-width: 800px; margin: 24px auto; padding: 16px; background: #fff; border-radius: 6px; }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        nav a { margin-left: 10px; color: #2b7a78; text-decoration: none; }
+        section { margin-top: 18px; }
+        h1, h2 { margin: 0 0 8px 0; }
+        p { margin: 0 0 12px 0; line-height: 1.4; color: #444; }
+        .service, .testimonial { padding: 10px; border: 1px solid #e6e6e6; border-radius: 4px; background: #fafafa; margin: 8px 0; }
+        form input, form textarea, form button { width: 100%; padding: 8px; margin-top: 6px; box-sizing: border-box; }
+        form input, form textarea { border: 1px solid #ccc; border-radius: 4px; }
+        form button { background: #2b7a78; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        footer { text-align: center; color: #666; font-size: 0.9rem; margin-top: 16px; }
+        @media (max-width: 520px) { header { flex-direction: column; align-items: flex-start; } nav { margin-top: 8px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>BrightLeaf Consulting</h1>
+                <div style="font-size:0.9rem;color:#666">Practical small-business growth & operations</div>
+            </div>
+            <nav aria-label="Main navigation">
+                <a href="#overview">Overview</a>
+                <a href="#services">Services</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <section id="overview">
+                <h2>Company Overview</h2>
+                <p>BrightLeaf helps small businesses simplify operations, improve customer experience, and grow revenue with practical, hands-on guidance.</p>
+            </section>
+
+            <section id="services">
+                <h2>Services Offered</h2>
+                <div class="service"><strong>Operations Review</strong><p>Process mapping and recommendations to streamline work.</p></div>
+                <div class="service"><strong>Customer Experience</strong><p>Audits and training to improve retention.</p></div>
+                <div class="service"><strong>Marketing Basics</strong><p>Local marketing plans and simple web guidance.</p></div>
+            </section>
+
+            <section id="testimonials">
+                <h2>Client Testimonials</h2>
+                <div class="testimonial"><p>"They helped us cut lead response time and increase repeat business." — Aisha, Bakery Owner</p></div>
+                <div class="testimonial"><p>"Clear, practical advice we could implement right away." — Marco, Landscaping</p></div>
+            </section>
+
+            <section id="contact">
+                <h2>Contact</h2>
+                <p>Get a free 15-minute consultation or request a proposal.</p>
+                <address style="font-style:normal;color:#666;margin-bottom:10px">
+                    Email: <a href="mailto:hello@brightleaf.example">hello@brightleaf.example</a><br>
+                    Phone: <a href="tel:+1234567890">+1 (234) 567-890</a>
+                </address>
+
+                <form action="#" method="post">
+                    <label>
+                        Name
+                        <input type="text" name="name" placeholder="Your name" required>
+                    </label>
+                    <label>
+                        Email
+                        <input type="email" name="email" placeholder="you@example.com" required>
+                    </label>
+                    <label>
+                        Message
+                        <textarea name="message" rows="4" placeholder="How can we help?" required></textarea>
+                    </label>
+                    <button type="submit">Send Message</button>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            © BrightLeaf Consulting — All rights reserved.
+        </footer>
+    </div>
+</body>
+</html>

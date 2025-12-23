@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Leap Year Checker</title>
+</head>
+<body>
+    <h2>Leap Year Checker</h2>
+
+    <input id="year" type="number" placeholder="Enter year" />
+    <button onclick="checkLeap()">Check</button>
+
+    <p id="result"></p>
+
+    <script>
+        function checkLeap() {
+            var y = parseInt(document.getElementById('year').value, 10);
+            var out = document.getElementById('result');
+
+            if (isNaN(y)) {
+                out.textContent = 'Please enter a valid year.';
+                return;
+            }
+
+            // Leap year rules: divisible by 4, not by 100 unless also by 400
+            var isLeap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+            out.textContent = y + (isLeap ? ' is a leap year.' : ' is not a leap year.');
+        }
+    </script>
+</body>
+</html>

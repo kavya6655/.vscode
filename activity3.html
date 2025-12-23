@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini News Page</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#fff0f5;
+            margin:0;
+            padding:0;
+        }
+        header{
+            background:#ff66b3;
+            padding:20px;
+            color:white;
+            text-align:center;
+        }
+        nav{
+            position:fixed;
+            top:0;
+            width:100%;
+            background:#ff99cc;
+            padding:10px;
+            border-bottom:2px solid #ff4da6;
+            text-align:center;
+        }
+        nav a{
+            margin:0 10px;
+            text-decoration:none;
+            color:white;
+            font-weight:bold;
+        }
+        .article{
+            margin-top:80px;
+            padding:20px;
+            border:2px solid pink;
+            background:white;
+            width:60%;
+            display:inline-block;
+            position:relative;
+        }
+        .article img{
+            float:left;
+            width:200px;
+            margin:10px 15px 10px 0;
+            border-radius:10px;
+        }
+        .badge{
+            position:absolute;
+            right:10px;
+            top:10px;
+            background:red;
+            color:white;
+            padding:5px 10px;
+            border-radius:5px;
+            font-size:14px;
+            font-weight:bold;
+        }
+        .sidebar{
+            width:25%;
+            float:right;
+            background:#ffe6f2;
+            padding:15px;
+            border:2px solid #ffb3d9;
+            display:inline-block;
+            margin-top:80px;
+        }
+        footer{
+            clear:both;
+            background:#ffccdd;
+            padding:15px;
+            border-top:3px solid pink;
+            text-align:center;
+            margin-top:20px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">World</a>
+        <a href="#">Tech</a>
+        <a href="#">Style</a>
+    </nav>
+
+    <header>
+        <h1>Mini Cute News ♡</h1>
+    </header>
+
+    <div class="sidebar">
+        <h3>Related Articles</h3>
+        <ul>
+            <li>Pink Fashion Trends</li>
+            <li>Cutest Cafes in Town</li>
+            <li>Study Tips for Students</li>
+        </ul>
+    </div>
+
+    <div class="article">
+        <div class="badge">Breaking!</div>
+        <h1>Adorable Puppy Becomes Internet Star</h1>
+        <img src="https://via.placeholder.com/200" alt="Puppy">
+        <p>
+            A super cute puppy has taken over the internet with its tiny paws and sparkly eyes.
+            People all over the world are calling it the cutest puppy of the year.
+        </p>
+        <p>
+            The puppy has gained thousands of followers in just a few days. Fans say the charm
+            and innocence make their day brighter.
+        </p>
+        <p>
+            Many influencers have already started sharing the adorable content, boosting the
+            puppy’s popularity even more.
+        </p>
+    </div>
+
+    <footer>
+        © 2025 Mini Cute News | All Rights Reserved
+    </footer>
+</body>
+</html>

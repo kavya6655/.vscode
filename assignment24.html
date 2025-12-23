@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Find Largest Number</title>
+</head>
+<body>
+    <h3>Find Largest Number (while loop)</h3>
+    <button id="start">Start</button>
+    <p id="result"></p>
+
+    <script>
+        document.getElementById('start').addEventListener('click', function () {
+            var count = parseInt(prompt('How many numbers?'), 10);
+            if (isNaN(count) || count <= 0) {
+                document.getElementById('result').textContent = 'Please enter a positive integer.';
+                return;
+            }
+
+            var i = 0;
+            var largest = null;
+
+            while (i < count) {
+                var input = prompt('Enter number ' + (i + 1) + ':');
+                var num = parseFloat(input);
+                if (isNaN(num)) {
+                    alert('Invalid number, please try again.');
+                    continue; // don't advance i, ask again
+                }
+                if (largest === null || num > largest) {
+                    largest = num;
+                }
+                i++;
+            }
+
+            document.getElementById('result').textContent = 'Largest number: ' + largest;
+        });
+    </script>
+</body>
+</html>

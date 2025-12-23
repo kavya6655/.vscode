@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Background Color Changer</title>
+    <style>
+        html, body { height: 100%; margin: 0; }
+        body { display: flex; align-items: center; justify-content: center; transition: background-color 300ms ease; font-family: system-ui, sans-serif; }
+        button { padding: 12px 18px; font-size: 16px; cursor: pointer; border-radius: 6px; border: 1px solid #ccc; background: #fff; }
+    </style>
+</head>
+<body>
+    <button id="changeColorBtn">Change Background Color</button>
+
+    <script>
+        (function () {
+            const colors = [
+                "#ffffff", "#f28b82", "#fbbc04", "#fff475", "#ccff90",
+                "#a7ffeb", "#cbf0f8", "#aecbfa", "#d7aefb", "#fdcfe8",
+                "#e6c9a8", "#e8eaed"
+            ];
+            let index = 0;
+            const btn = document.getElementById("changeColorBtn");
+
+            btn.addEventListener("click", () => {
+                document.body.style.backgroundColor = colors[index % colors.length];
+                index++;
+            });
+        })();
+    </script>
+</body>
+</html>

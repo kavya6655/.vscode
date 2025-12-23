@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Basic Factorial</title>
+</head>
+<body>
+    <h2>Factorial (basic)</h2>
+    <label>Number: <input id="num" type="number" value="5" /></label>
+    <button id="calc">Calculate</button>
+    <p id="out"></p>
+
+    <script>
+        function factorial(n) {
+            if (n < 0) return NaN;
+            let res = 1;
+            for (let i = 2; i <= n; i++) res *= i;
+            return res;
+        }
+
+        const out = document.getElementById('out');
+        document.getElementById('calc').onclick = () => {
+            const n = Number(document.getElementById('num').value);
+            if (!Number.isInteger(n)) { out.textContent = 'Please enter an integer.'; return; }
+            const r = factorial(n);
+            out.textContent = isNaN(r) ? 'Factorial not defined for negative numbers.' : `${n}! = ${r}`;
+        };
+    </script>
+</body>
+</html>

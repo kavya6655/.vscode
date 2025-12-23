@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Workshop Registration</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: #fef6ff;
+      margin: 0;
+    }
+    .wrapper {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 2px solid #ffd6e8;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+      padding: 24px 28px;
+    }
+    h1 {
+      text-align: center;
+      color: #ff6fa5;
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 500;
+      color: #555;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      margin-top: 4px;
+      border-radius: 8px;
+      border: 1px solid #ffd0ea;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 16px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 999px;
+      background: #ff9ac7;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff7ab5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Tech Workshop</h1>
+    <form>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <label for="college">College / Institution</label>
+      <input type="text" id="college">
+
+      <label for="year">Year of Study</label>
+      <select id="year">
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+        <option>4th Year</option>
+      </select>
+
+      <label for="track">Preferred Track</label>
+      <select id="track">
+        <option>Web Development</option>
+        <option>Data Science</option>
+        <option>UI/UX Design</option>
+      </select>
+
+      <label for="comments">Any comments</label>
+      <textarea id="comments" rows="3" placeholder="Allergic to boring slides ✨"></textarea>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</body>
+</html>

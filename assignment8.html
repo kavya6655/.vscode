@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swap Two Numbers</title>
+    <script>
+        function swapNumbers() {
+            let a = 5; // First number
+            let b = 10; // Second number
+
+            console.log("Before swapping: a =", a, ", b =", b);
+
+            // Swapping without using a third variable
+            a = a + b; // Step 1
+            b = a - b; // Step 2
+            a = a - b; // Step 3
+
+            console.log("After swapping: a =", a, ", b =", b);
+        }
+    </script>
+</head>
+<body onload="swapNumbers()">
+</body>
+</html>

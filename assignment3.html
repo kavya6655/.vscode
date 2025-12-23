@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Temperature Converter</title>
+</head>
+<body>
+    <h1>Temperature Converter</h1>
+
+    <div>
+        <label>
+            Celsius:
+            <input id="celsius" type="number" step="any" placeholder="°C" />
+        </label>
+        <button id="cToF">Convert to Fahrenheit</button>
+        <span id="fResult"></span>
+    </div>
+
+    <div style="margin-top:1em;">
+        <label>
+            Fahrenheit:
+            <input id="fahrenheit" type="number" step="any" placeholder="°F" />
+        </label>
+        <button id="fToC">Convert to Celsius</button>
+        <span id="cResult"></span>
+    </div>
+
+    <script>
+        const cInput = document.getElementById('celsius');
+        const fInput = document.getElementById('fahrenheit');
+        const fResult = document.getElementById('fResult');
+        const cResult = document.getElementById('cResult');
+
+        function cToF(c) { return (c * 9 / 5) + 32; }
+        function fToC(f) { return (f - 32) * 5 / 9; }
+
+        document.getElementById('cToF').addEventListener('click', () => {
+            const c = parseFloat(cInput.value);
+            if (Number.isFinite(c)) {
+                fResult.textContent = cToF(c).toFixed(2) + ' °F';
+            } else {
+                fResult.textContent = 'Enter a number';
+            }
+        });
+
+        document.getElementById('fToC').addEventListener('click', () => {
+            const f = parseFloat(fInput.value);
+            if (Number.isFinite(f)) {
+                cResult.textContent = fToC(f).toFixed(2) + ' °C';
+            } else {
+                cResult.textContent = 'Enter a number';
+            }
+        });
+    </script>
+</body>
+</html>

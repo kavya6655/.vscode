@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+</head>
+<body>
+    <h1>Registration Form for Educational Event</h1>
+    <form action="#" method="post">
+        <label for="fullName">Full Name:</label>
+        <input type="text" id="fullName" name="fullName" required><br><br>
+
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" required><br><br>
+
+        <label for="institution">Institution/Organisation Name:</label>
+        <input type="text" id="institution" name="institution" required><br><br>
+
+        <label for="course">Course or Program Interested In:</label>
+        <select id="course" name="course">
+            <option value="programming">Programming</option>
+            <option value="design">Design</option>
+            <option value="data-science">Data Science</option>
+            <option value="business">Business</option>
+        </select><br><br>
+
+        <label>Gender:</label><br>
+        <input type="radio" id="male" name="gender" value="male">
+        <label for="male">Male</label><br>
+        <input type="radio" id="female" name="gender" value="female">
+        <label for="female">Female</label><br><br>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required><br><br>
+
+        <label>Event Type:</label><br>
+        <input type="checkbox" id="workshop" name="eventType" value="workshop">
+        <label for="workshop">Workshop</label><br>
+        <input type="checkbox" id="seminar" name="eventType" value="seminar">
+        <label for="seminar">Seminar</label><br><br>
+
+        <input type="submit" value="Register">
+    </form>
+</body>
+</html>

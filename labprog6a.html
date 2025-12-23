@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Factorial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cute+Font&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Nunito", system-ui, sans-serif;
+      background: linear-gradient(135deg, #d7fff1, #f8e1ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #ffffffdd;
+      border-radius: 24px;
+      border: 2px solid #bcead5;
+      padding: 24px 26px;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+      position: relative;
+    }
+    .sticker {
+      position: absolute;
+      top: -18px;
+      left: -10px;
+      background: #ffe6f7;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      border: 3px dashed #ffb7e5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+    .sticker span {
+      font-family: "Cute Font", system-ui;
+      font-size: 1.3rem;
+    }
+    h1 {
+      margin-top: 0;
+      font-family: "Cute Font", system-ui;
+      font-size: 2.1rem;
+      color: #7b5ea7;
+    }
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid #bcead5;
+      margin: 10px 0;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 999px;
+      background: #9ad0c2;
+      color: #fff;
+      cursor: pointer;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #7fb9aa;
+    }
+    #result {
+      margin-top: 6px;
+      color: #555;
+      font-weight: 500;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="sticker"><span>★</span></div>
+    <h1>Factorial</h1>
+    <p>Enter a non-negative number.</p>
+    <input type="number" id="num" min="0" placeholder="e.g. 5">
+    <button onclick="computeFactorial()">Compute</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function computeFactorial() {
+      var n = parseInt(document.getElementById("num").value);
+      var resultBox = document.getElementById("result");
+
+      if (isNaN(n) || n < 0) {
+        resultBox.textContent = "Please enter a valid non-negative number.";
+        return;
+      }
+
+      var fact = 1;
+      for (var i = 1; i <= n; i++) {
+        fact *= i;
+      }
+      resultBox.textContent = "Factorial of " + n + " is " + fact + ".";
+    }
+  </script>
+</body>
+</html>

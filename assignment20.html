@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Withdrawal</title>
+</head>
+<body>
+    <h1>ATM Withdrawal</h1>
+    <label for="balance">Current Balance: </label>
+    <input type="number" id="balance" value="1000" readonly><br><br>
+
+    <label for="amount">Enter Amount to Withdraw: </label>
+    <input type="number" id="amount"><br><br>
+
+    <button onclick="withdraw()">Withdraw</button>
+
+    <p id="message"></p>
+
+    <script>
+        function withdraw() {
+            var balance = parseFloat(document.getElementById('balance').value);
+            var amount = parseFloat(document.getElementById('amount').value);
+            var message = document.getElementById('message');
+
+            if (amount > balance) {
+                message.innerText = "Insufficient funds.";
+            } else if (amount % 100 !== 0 && amount % 500 !== 0) {
+                message.innerText = "Amount must be in multiples of 100 or 500.";
+            } else {
+                balance -= amount;
+                document.getElementById('balance').value = balance;
+                message.innerText = "Withdrawal successful. New balance: " + balance;
+            }
+        }
+    </script>
+</body>
+</html>

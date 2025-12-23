@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Fibonacci Series - Simple JS</title>
+</head>
+<body>
+    <h3>Fibonacci Series</h3>
+
+    <label for="count">Enter count:</label>
+    <input id="count" type="number" min="0" value="8" />
+    <button id="run">Generate</button>
+
+    <p>Result:</p>
+    <pre id="output"></pre>
+
+    <script>
+        function fibonacci(n) {
+            const res = [];
+            if (n <= 0) return res;
+            if (n >= 1) res.push(0);
+            if (n >= 2) res.push(1);
+            for (let i = 2; i < n; i++) {
+                res.push(res[i - 1] + res[i - 2]);
+            }
+            return res;
+        }
+
+        document.getElementById('run').addEventListener('click', function () {
+            const n = parseInt(document.getElementById('count').value, 10) || 0;
+            document.getElementById('output').textContent = fibonacci(n).join(', ');
+        });
+
+        // generate initial output
+        document.getElementById('run').click();
+    </script>
+</body>
+</html>

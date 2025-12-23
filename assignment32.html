@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Show / Hide Paragraph</title>
+    <style>
+        body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; padding: 1rem; }
+        #myPara { margin-top: 1rem; transition: opacity 180ms ease; }
+        .hidden { display: none; opacity: 0; }
+        button { margin-right: 0.5rem; padding: 0.4rem 0.7rem; }
+    </style>
+</head>
+<body>
+    <h2>Show and Hide Paragraph</h2>
+
+    <button id="showBtn" aria-controls="myPara">Show</button>
+    <button id="hideBtn" aria-controls="myPara">Hide</button>
+
+    <p id="myPara">This is the paragraph that will be shown or hidden using the buttons above.</p>
+
+    <script>
+        const para = document.getElementById('myPara');
+        const showBtn = document.getElementById('showBtn');
+        const hideBtn = document.getElementById('hideBtn');
+
+        function showParagraph() {
+            para.classList.remove('hidden');
+            showBtn.disabled = true;
+            hideBtn.disabled = false;
+        }
+
+        function hideParagraph() {
+            para.classList.add('hidden');
+            hideBtn.disabled = true;
+            showBtn.disabled = false;
+        }
+
+        showBtn.addEventListener('click', showParagraph);
+        hideBtn.addEventListener('click', hideParagraph);
+
+        if (para.classList.contains('hidden')) {
+            hideBtn.disabled = true;
+        } else {
+            showBtn.disabled = true;
+        }
+    </script>
+</body>
+</html>

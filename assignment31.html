@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Display Date and Time</title>
+    <style>
+        body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px; }
+        #output { margin-top: 12px; padding: 10px; border: 1px solid #ccc; display: inline-block; min-width: 220px; }
+    </style>
+</head>
+<body>
+    <button id="showBtn">Show current date & time</button>
+    <div id="output" aria-live="polite">Click the button to display date/time</div>
+
+    <script>
+        const btn = document.getElementById('showBtn');
+        const output = document.getElementById('output');
+
+        btn.addEventListener('click', () => {
+            const now = new Date();
+            // Format using user's locale
+            output.textContent = now.toLocaleString();
+        });
+    </script>
+</body>
+</html>

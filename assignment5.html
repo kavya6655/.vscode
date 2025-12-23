@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number to String Converter</title>
+</head>
+<body>
+    <h1>Number to String Converter</h1>
+    <input type="number" id="numberInput" placeholder="Enter a number">
+    <button onclick="convertToString()">Convert</button>
+    <p id="result"></p>
+
+    <script>
+        function convertToString() {
+            const number = document.getElementById('numberInput').value;
+            const stringResult = number.toString();
+            document.getElementById('result').innerText = `String: ${stringResult}`;
+        }
+    </script>
+</body>
+</html>

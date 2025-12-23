@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Image</title>
+    <style>
+        body {
+            text-align: center;
+            padding: 20px;
+        }
+        img {
+            max-width: 300px;
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Image Switcher</h1>
+    <img id="petImage" src="https://placekitten.com/300/300" alt="Pet">
+    <br>
+    <button onclick="changeImage()">Change Image</button>
+
+    <script>
+        let isKitten = true;
+
+        function changeImage() {
+            const img = document.getElementById('petImage');
+            if (isKitten) {
+                img.src = 'https://placedog.net/300/300';
+                img.alt = 'Puppy';
+            } else {
+                img.src = 'https://placekitten.com/300/300';
+                img.alt = 'Kitten';
+            }
+            isKitten = !isKitten;
+        }
+    </script>
+</body>
+</html>

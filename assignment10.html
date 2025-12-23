@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Personal Profile</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: #f7f7f7;
+            color: #222;
+            display: flex;
+            justify-content: center;
+        }
+
+        .card {
+            background: #fff;
+            max-width: 700px;
+            width: 100%;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        .header {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .photo {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
+        p.bio {
+            margin-top: 1rem;
+            line-height: 1.5;
+        }
+
+        .info {
+            margin-top: 1rem;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .info div {
+            min-width: 160px;
+        }
+
+        a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        a:hover { text-decoration: underline; }
+
+        .social {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .social a {
+            padding: 0.35rem 0.6rem;
+            border-radius: 4px;
+            background: #f1f5f9;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            margin-top: 1.25rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <!-- Replace "profile.jpg" with your photo file or a URL -->
+        <div class="header">
+            <img class="photo" src="profile.jpg" alt="Profile photo">
+            <div>
+                <h1>Jane Doe</h1>
+                <div>Front-end Developer • UX enthusiast</div>
+            </div>
+        </div>
+
+        <p class="bio">
+            I build simple, accessible web interfaces and enjoy turning design ideas into working pages.
+            Passionate about performance, semantic HTML, and clean CSS. In my free time I read, sketch, and
+            tinker with small JavaScript projects.
+        </p>
+
+        <div class="info">
+            <div>
+                <strong>Contact</strong>
+                <div>Email: <a href="mailto:jane.doe@example.com">jane.doe@example.com</a></div>
+                <div>Phone: <a href="tel:+1234567890">+1 (234) 567-890</a></div>
+            </div>
+
+            <div>
+                <strong>Location</strong>
+                <div>City, Country</div>
+            </div>
+        </div>
+
+        <div class="social" aria-label="Social links">
+            <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://twitter.com/your-handle" target="_blank" rel="noopener">Twitter</a>
+        </div>
+
+        <footer>Simple profile page • Replace placeholder data and photo with your own details.</footer>
+    </main>
+</body>
+</html>

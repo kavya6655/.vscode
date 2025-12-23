@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Change Paragraph Text</title>
+</head>
+<body>
+    <p id="myPara">This is the original paragraph text.</p>
+    <button id="changeBtn">Change text</button>
+
+    <script>
+        document.getElementById('changeBtn').addEventListener('click', function () {
+            document.getElementById('myPara').textContent = 'The paragraph text has been changed!';
+        });
+    </script>
+</body>
+</html></html>

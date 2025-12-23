@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Crafty Corner</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Quicksand', sans-serif;
+}
+body{
+  margin:0;
+  background:#fff7f9;
+  color:#6b4b4b;
+}
+
+/* HEADER */
+header{
+  background:#fff;
+  padding:18px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  font-size:26px;
+  color:#e78fb3;
+  font-weight:600;
+}
+/* BRAND (LOGO) */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo-img{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  object-fit:cover;
+}
+.logo-text{
+  font-size:26px;
+  color:#e78fb3;
+  font-weight:600;
+}
+
+nav{
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+nav a{
+  text-decoration:none;
+  color:#8a6d6d;
+  font-weight:600;
+  cursor:pointer;
+}
+nav a:hover{
+  color:#c75c8c;
+}
+/* BUTTON HOVER EFFECT */
+button{
+  transition: all 0.3s ease;
+}
+
+button:hover{
+  background:#9fd3b3;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+/* DROPDOWN */
+.dropdown{
+  position:relative;
+}
+.dropdown-content{
+  display:none;
+  position:absolute;
+  top:25px;
+  background:#fff;
+  padding:10px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,.1);
+  z-index:10;
+}
+.dropdown:hover .dropdown-content{
+  display:block;
+}
+.dropdown-content a{
+  display:block;
+  padding:6px 12px;
+  white-space:nowrap;
+}
+
+/* HERO */
+.hero{
+  background:#fff0f5;
+  padding:90px 20px;
+  text-align:center;
+  border-bottom-left-radius:80px;
+  border-bottom-right-radius:80px;
+}
+.hero h1{
+  font-size:36px;
+  color:#c75c8c;
+}
+.hero p{
+  max-width:500px;
+  margin:10px auto 30px;
+}
+
+/* BUTTON */
+button{
+  background:#b8e0c6;
+  border:none;
+  padding:12px 26px;
+  border-radius:25px;
+  cursor:pointer;
+}
+
+/* PRODUCTS */
+.section{
+  text-align:center;
+  margin:60px 0;
+}
+.products{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+.card{
+  background:#fff;
+  width:220px;
+  padding:25px;
+  border-radius:25px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+.emoji{
+  font-size:40px;
+  margin-bottom:10px;
+}
+
+/* INFO CIRCLES */
+.circles{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  margin:40px 0;
+}
+.circle{
+  width:120px;
+  height:120px;
+  background:#ffe6ef;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+}
+
+/* PAGE SYSTEM */
+.page{
+  display:none;
+  padding:80px 20px;
+  text-align:center;
+}
+.page.active{
+  display:block;
+}
+.cart-icon{
+  cursor:pointer;
+  font-size:20px;
+}
+
+/* FOOTER */
+footer{
+  background:#fff0f5;
+  padding:20px;
+  text-align:center;
+  font-size:13px;
+  color:#8a6d6d;
+}
+/* SYNCED MARQUEE */
+.marquee{
+  overflow: hidden;
+  white-space: nowrap;
+  background: #ffe6ef;
+  padding: 10px 0;
+}
+
+.marquee span{
+  display: inline-block;
+  padding-left: 100%;
+  font-size: 14px;
+  color: #c75c8c;
+  animation: scroll 18s linear infinite;
+}
+
+/* sync animation for both */
+@keyframes scroll{
+  from{
+    transform: translateX(0);
+  }
+  to{
+    transform: translateX(-100%);
+  }
+}
+/* FLOATING GO TO CART BUTTON */
+#go-cart-btn{
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #c75c8c;
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+  display: none;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  z-index: 100;
+}
+
+#go-cart-btn:hover{
+  background: #b04b78;
+  transform: translateY(-2px);
+}
+
+/* CART SHAKE */
+@keyframes shake {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-10deg); }
+  100% { transform: rotate(0); }
+}
+
+.cart-icon.shake{
+  animation: shake 0.5s;
+  font-size: 24px;
+}
+/* CART FOCUS EFFECT (for Go to Cart button) */
+@keyframes cartPulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+.cart-focus{
+  animation: cartPulse 0.6s ease-in-out 3;
+  color: #c75c8c;
+}
+
+#login{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:#fff0f5;
+}
+
+.hidden{
+  display:none !important;
+}
+
+#toast{
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff0f5;
+  color: #c75c8c;
+  padding: 12px 22px;
+  border-radius: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 999;
+}
+
+#toast.show{
+  opacity: 1;
+  transform: translateX(-50%) translateY(-10px);
+}
+
+
+</style>
+</head>
+
+<body>
+    <!-- LOGIN PAGE -->
+<div id="login">
+  <h1>🫧🌺 Welcome to Crafty Corner! 🌺🫧</h1>
+  <p>Please login or create an account to continue (✿◠‿◠)</p>
+
+  <input type="text" id="username" placeholder="Username" style="padding:10px;width:220px;border-radius:10px;border:1px solid #ccc;"><br><br>
+
+  <input type="password" id="password" placeholder="Password" style="padding:10px;width:220px;border-radius:10px;border:1px solid #ccc;"><br><br>
+
+  <button onclick="login()">Login 🪄</button>
+  <br><br>
+  <p style="font-size:13px;color:#8a6d6d;">
+    ✧ New user? Just enter details and click login! ✧
+  </p>
+</div>
+
+<div id="site" class="hidden">
+
+<header id="main-header" style="display:none;">
+    <div class="brand">
+    <img src="logo.jpeg" alt="Crafty Corner Logo" class="logo-img">
+    <span class="logo-text">Crafty Corner</span>
+  </div>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="logout()">Logout</a>
+
+    <div class="dropdown">
+      <a>Shop</a>
+      <div class="dropdown-content">
+        <a onclick="scrollToSection('necklaces')">Necklaces</a>
+        <a onclick="scrollToSection('bracelets')">Bracelets</a>
+        <a onclick="scrollToSection('keychains')">Keychains</a>
+        <a onclick="scrollToSection('charms')">Phone Charms</a>
+        <a onclick="scrollToSection('beanies')">Beanies</a>
+        <a onclick="scrollToSection('rings')">Rings</a>
+        <a onclick="scrollToSection('watches')">Watches</a>
+        <a onclick="scrollToSection('accessories')">Accessories</a>
+        <a onclick="scrollToSection('bookmarks')">Bookmarks</a>
+        <a onclick="scrollToSection('scarf')">Scarf</a>
+        <a onclick="scrollToSection('worry stones')">Worry Stones</a>
+      </div>
+    </div>
+
+    <!-- CONTACT BUTTON -->
+    <a onclick="showPage('contact')">Contact Us</a>
+
+    <span class="cart-icon" onclick="showPage('cart')">🛒</span>
+  </nav>
+</header>
+
+<!-- HOME -->
+<div id="home" class="page">
+
+<!-- TOP MOVING TEXT -->
+<div class="marquee top-marquee">
+  <span>💫 Handmade • Cute • Cozy • Limited Editions • Made With Love 💫</span>
+</div>
+    
+  <div class="hero">
+    <h1>✧･ﾟ･:*🩷 Handmade Trinkets Made With Love 🩷*:･ﾟ･✧</h1>
+    <p>Every piece crafted in tiny batches with utmost care and perfection! (❁´◡`❁)</p>
+    <button onclick="scrollToSection('products')">Browse Collection ✨</button>
+  </div>
+
+  <!-- BOTTOM MOVING TEXT -->
+<div class="marquee bottom-marquee">
+  <span>🌷 Free Shipping Above ₹299 • Eco-Friendly Packaging • New Drops Every Week 🌷</span>
+</div>
+
+
+  <div class="section" id="products">
+    <h2>Our Collection</h2>
+
+    <div class="products">
+      <div class="card">
+        <div class="emoji">🌸</div>
+        Flower Necklace<br>₹550<br><br>
+        <button onclick="addToCart('Flower Necklace',550)">☆Add to Cart☆</button>
+      </div>
+
+      <div class="card">
+        <div class="emoji">📱</div>
+        Lace Phone Charm<br>₹250<br><br>
+        <button onclick="addToCart('Lace Phone Charm',250)">☆Add to Cart☆</button>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🧶</div>
+        Crochet Keychain<br>₹180<br><br>
+        <button onclick="addToCart('Crochet Keychain',180)">☆Add to Cart☆</button>
+      </div>
+
+      <div class="card">
+        <div class="emoji">💗</div>
+        Beaded Bracelet<br>₹300<br><br>
+        <button onclick="addToCart('Beaded Bracelet',300)">☆Add to Cart☆</button>
+      </div>
+    
+
+    <div class="card">
+        <div class="emoji">🐇</div>
+        Bunny Beanie<br>₹650<br><br>
+        <button onclick="addToCart('Bunny Beanie',650)">☆Add to Cart☆</button>
+      </div>
+    
+
+    <div class="card">
+        <div class="emoji">🐚</div>
+        Shell Ring<br>₹400<br><br>
+        <button onclick="addToCart('Shell Ring',400)">☆Add to Cart☆</button>
+      </div>
+    
+
+    <div class="card">
+        <div class="emoji">⌚</div>
+        Vintage Wrist Watch<br>₹700<br><br>
+        <button onclick="addToCart('Vintage Wrist Watch',700)">☆Add to Cart☆</button>
+      </div>
+    
+
+    <div class="card">
+        <div class="emoji">🍒</div>
+        Cherry Hair Accessories<br>₹600<br><br>
+        <button onclick="addToCart('Cherry Hair Accessories',600)">☆Add to Cart☆</button>
+      </div>
+
+    <div class="card">
+        <div class="emoji">🔖</div>
+        Origami Bookmark<br>₹150<br><br>
+        <button onclick="addToCart('Origami Bookmark',150)">☆Add to Cart☆</button>
+      </div>
+
+    <div class="card">
+        <div class="emoji">🪼</div>
+        Jellyfish Pendant<br>₹350<br><br>
+        <button onclick="addToCart('Jellyfish Pendant',350)">☆Add to Cart☆</button>
+      </div>
+
+    <div class="card">
+        <div class="emoji">🍎</div>
+        Apple Scarf<br>₹700<br><br>
+        <button onclick="addToCart('Apple Scarf',700)">☆Add to Cart☆</button>
+      </div>
+
+    <div class="card">
+        <div class="emoji">😸</div>
+        Cat Worry Stone<br>₹200<br><br>
+        <button onclick="addToCart('Cat Worry Stone',200)">☆Add to Cart☆</button>
+      </div>
+    
+    </div>
+
+    <div class="circles">
+      <div class="circle">🚚<br>Free Shipping on all orders above ₹299!</div>
+      <div class="circle">🧵<br>Handmade</div>
+      <div class="circle">💵<br>Secure Payments</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact" class="page" onclick="showPage('home')">
+  <h1>Contact Us! 💌</h1>
+  <p>📸 Instagram: @crafty_corner</p>
+  <p>📞 +91 9876543210</p>
+  <p>📧 craftycorner@gmail.com</p>
+  <p style="margin-top:40px;font-size:14px;">(tap anywhere to go back ^_^)</p>
+</div>
+
+<!-- CART -->
+<div id="cart" class="page">
+  <h1>✿ Your Cart ✿</h1>
+  <div id="cart-items"></div><br>
+  <button id="checkout-btn" onclick="checkout()">Checkout! (≧▽≦)</button><br><br>
+  <button onclick="showPage('home')">Back to Home ⬅️</button>
+</div>
+
+<!-- THANK YOU -->
+<div id="checkout" class="page">
+  <h1>Thank You 🎀</h1>
+  <p>Your order has been placed successfully! \^o^/</p><br>
+  <button onclick="showPage('home')">Back to Home ⬅️</button>
+</div>
+
+<footer>
+  © 2025 Crafty Corner. All rights reserved. | Terms & Conditions | Privacy Policy
+</footer>
+</div> 
+<script>
+
+localStorage.removeItem("loggedIn"); //for testing purposes
+
+let cart = [];
+
+function showPage(page){
+  if(page !== "login" && localStorage.getItem("loggedIn") !== "true"){
+    alert("Please login first 🌼");
+    return;
+  }
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+
+  if(page === 'cart') renderCart();
+}
+
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function addToCart(item, price){
+  cart.push({item, price});
+  showToast(item + " added! 💕");
+  
+  // shake & highlight cart icon
+  const cartIcon = document.querySelector(".cart-icon");
+  cartIcon.classList.add("shake");
+
+  setTimeout(()=>{
+    cartIcon.classList.remove("shake");
+  }, 500);
+
+  // show go-to-cart floating button
+  document.getElementById("go-cart-btn").style.display = "block";
+}
+
+function renderCart(){
+  const box = document.getElementById("cart-items");
+  const btn = document.getElementById("checkout-btn");
+  box.innerHTML = "";
+
+  if(cart.length === 0){
+    box.innerHTML = "Your cart is empty! Please add item(s) to proceed ＞︿＜";
+    btn.style.display = "none";
+  // hide floating go-to-cart button
+    document.getElementById("go-cart-btn").style.display = "none";
+    return;
+  }
+
+  btn.style.display = "inline-block";
+
+  let subtotal = 0;
+
+  // list items + calculate subtotal
+  cart.forEach(c=>{
+    box.innerHTML += `<p>• ${c.item} — ₹${c.price}</p>`;
+    subtotal += c.price;
+  });
+
+  // shipping logic
+  let shipping = subtotal < 299 ? 100 : 0;
+  let total = subtotal + shipping;
+
+  // display price summary
+  box.innerHTML += `<hr>`;
+  box.innerHTML += `<p><strong>Subtotal:</strong> ₹${subtotal}</p>`;
+  box.innerHTML += `<p><strong>Shipping:</strong> ${shipping === 0 ? "Free 🥳" : "₹100"}</p>`;
+  box.innerHTML += `<p><strong>Total:</strong> ₹${total}</p>`;
+}
+
+function checkout(){
+  cart = [];
+  // hide floating go-to-cart button
+  document.getElementById("go-cart-btn").style.display = "none";
+  showPage('checkout'); 
+}
+
+function focusCart(){
+  // scroll page to top
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+  const cartIcon = document.querySelector(".cart-icon");
+
+  // add pulse animation
+  cartIcon.classList.add("cart-focus");
+
+  // remove after animation finishes
+  setTimeout(()=>{
+    cartIcon.classList.remove("cart-focus");
+  }, 2000);
+}
+// check login on page load
+window.onload = function(){
+  if(localStorage.getItem("loggedIn") === "true"){
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("site").classList.remove("hidden");
+    document.getElementById("home").classList.add("active");
+    document.getElementById("main-header").style.display = "flex";
+  } else {
+  // hide all pages
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+  // show only login
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("main-header").style.display = "none";
+}
+}
+
+// login function
+function login(){
+  const user = document.getElementById("username").value.trim();
+  const pass = document.getElementById("password").value.trim();
+
+  if(user === "" || pass === ""){
+    alert("Please enter username & password 🍓");
+    return;
+  }
+
+  localStorage.setItem("loggedIn", "true");
+
+  // hide login screen
+  document.getElementById("login").classList.add("hidden");
+
+  // show website
+  document.getElementById("login").classList.add("hidden");
+
+document.getElementById("site").classList.remove("hidden"); 
+
+document.getElementById("main-header").style.display = "flex";
+showPage("home");
+}
+
+function logout(){
+  localStorage.removeItem("loggedIn");
+  location.reload();
+}
+
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = "Crafty Corner: " + message;
+  toast.classList.add("show");
+
+  setTimeout(()=>{
+    toast.classList.remove("show");
+  }, 2000);
+}
+
+</script>
+
+<button id="go-cart-btn" onclick="focusCart()">
+  🛒 Go to Cart ⬆️
+</button>
+
+<div id="toast"></div>
+
+
+</body>
+</html>

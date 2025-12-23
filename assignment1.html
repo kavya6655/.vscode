@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Rectangle - Area & Perimeter</title>
+</head>
+<body>
+    <h1>Rectangle</h1>
+
+    <div>
+        <label>
+            Length:
+            <input id="length" type="number" step="any" placeholder="e.g. 5" />
+        </label>
+    </div>
+
+    <div>
+        <label>
+            Width:
+            <input id="width" type="number" step="any" placeholder="e.g. 3" />
+        </label>
+    </div>
+
+    <div>
+        <button id="calculate">Find</button>
+        <button id="clear">Reset</button>
+    </div>
+
+    <p id="result" aria-live="polite"></p>
+
+    <script>
+        function calculateRectangle() {
+            const l = parseFloat(document.getElementById('length').value);
+            const w = parseFloat(document.getElementById('width').value);
+            const out = document.getElementById('result');
+
+            if (isNaN(l) || isNaN(w)) {
+                out.textContent = 'Enter numbers for length and width.';
+                return;
+            }
+
+            const area = l * w;
+            const perimeter = 2 * (l + w);
+
+            out.textContent = 'Area = ' + area + '  |  Perimeter = ' + perimeter;
+        }
+
+        document.getElementById('calculate').addEventListener('click', calculateRectangle);
+        document.getElementById('clear').addEventListener('click', function () {
+            document.getElementById('length').value = '';
+            document.getElementById('width').value = '';
+            document.getElementById('result').textContent = '';
+        });
+    </script>
+</body>
+</html>

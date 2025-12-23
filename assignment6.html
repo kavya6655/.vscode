@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toggle Boolean</title>
+</head>
+<body>
+    <h1>Toggle Boolean Value</h1>
+    <button id="toggleButton">Toggle</button>
+    <p id="booleanValue">Current Value: false</p>
+
+    <script>
+        let booleanValue = false;
+
+        document.getElementById('toggleButton').addEventListener('click', function() {
+            booleanValue = !booleanValue;
+            document.getElementById('booleanValue').innerText = 'Current Value: ' + booleanValue;
+        });
+    </script>
+</body>
+</html>

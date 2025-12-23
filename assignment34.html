@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Count LI Items</title>
+    <style>
+        body { font-family: system-ui, sans-serif; padding: 1rem; }
+        .count { font-weight: 600; margin-left: .25rem; }
+    </style>
+</head>
+<body>
+    <h1>Unordered list item counter</h1>
+
+    <ul id="myList">
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Cherry</li>
+    </ul>
+
+    <p>Total &lt;li&gt; in the list: <span id="count" class="count">0</span></p>
+
+    <script>
+        // Count <li> elements inside the UL with id="myList" and display the count
+        function updateCount() {
+            const list = document.getElementById('myList');
+            const count = list ? list.querySelectorAll('li').length : 0;
+            document.getElementById('count').textContent = count;
+        }
+
+        // Initial count when the page loads
+        window.addEventListener('DOMContentLoaded', updateCount);
+
+        // Keep the count up-to-date if items are added/removed dynamically
+        const observer = new MutationObserver(updateCount);
+        const listNode = document.getElementById('myList');
+        if (listNode) observer.observe(listNode, { childList: true, subtree: false });
+    </script>
+</body>
+</html>

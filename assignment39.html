@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Live Input Preview - Basic</title>
+</head>
+<body>
+    <label for="liveInput">Type something:</label>
+    <input id="liveInput" type="text" placeholder="Start typing..." />
+    <p id="preview" aria-live="polite"></p>
+
+    <script>
+        const input = document.getElementById('liveInput');
+        const preview = document.getElementById('preview');
+
+        input.addEventListener('input', () => {
+            preview.textContent = input.value;
+        });
+
+        // initialize on load
+        preview.textContent = input.value;
+    </script>
+</body>
+</html>

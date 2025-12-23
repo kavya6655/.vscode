@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Bill Calculator</title>
+</head>
+<body>
+    <h1>Electricity Bill Calculator</h1>
+    <label for="units">Enter units consumed:</label>
+    <input type="number" id="units" />
+    <button onclick="calculateBill()">Calculate Bill</button>
+    <h2 id="result"></h2>
+
+    <script>
+        function calculateBill() {
+            const units = parseInt(document.getElementById('units').value);
+            let bill = 0;
+
+            if (units <= 100) {
+                bill = units * 5;
+            } else if (units <= 200) {
+                bill = (100 * 5) + ((units - 100) * 7);
+            } else {
+                bill = (100 * 5) + (100 * 7) + ((units - 200) * 10);
+            }
+
+            document.getElementById('result').innerText = 'Total Bill: Rs ' + bill;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Count Vowels</title>
+</head>
+<body>
+    <h3>Count Vowels in a String</h3>
+    <input id="text" type="text" placeholder="Type a string" style="width:300px" />
+    <button id="countBtn">Count Vowels</button>
+    <div id="result" style="margin-top:10px"></div>
+
+    <script>
+        function countVowels(str) {
+            const matches = str.match(/[aeiou]/gi);
+            return matches ? matches.length : 0;
+        }
+
+        document.getElementById('countBtn').addEventListener('click', function () {
+            const text = document.getElementById('text').value;
+            const n = countVowels(text);
+            document.getElementById('result').innerText = 'Vowel count: ' + n;
+        });
+    </script>
+</body>
+</html>

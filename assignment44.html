@@ -1,0 +1,22 @@
+<form id="myForm">
+  <label>
+    Name: <input type="text" id="name" />
+  </label>
+  <br />
+  <label>
+    Email: <input type="email" id="email" />
+  </label>
+  <br />
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+  document.getElementById('myForm').addEventListener('submit', function(event) {
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    if (!name || !email) {
+      alert('Please fill in both Name and Email.');
+      event.preventDefault();
+    }
+  });
+</script>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Size Changer</title>
+    <style>
+        #text {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <p id="text">This is a sample paragraph. Change my font size!</p>
+    <button onclick="changeFontSize(1)">Increase</button>
+    <button onclick="changeFontSize(-1)">Decrease</button>
+
+    <script>
+        function changeFontSize(delta) {
+            const paragraph = document.getElementById('text');
+            const currentSize = parseInt(window.getComputedStyle(paragraph).fontSize);
+            paragraph.style.fontSize = (currentSize + delta * 2) + 'px';
+        }
+    </script>
+</body>
+</html>
